@@ -3,7 +3,7 @@
 {% block content %}
 
 <h1>Movie List</h1>
-<p>These are the movies currently stored in our database.</p>
+<p>These movies were imported from our CSV dataset.</p>
 
 {% for movie in movies %}
     <div class="card">
@@ -11,6 +11,10 @@
         <p><strong>Genre:</strong> {{ movie.genre }}</p>
         <p><strong>Release Year:</strong> {{ movie.release_year }}</p>
         <p>{{ movie.description }}</p>
+
+        <a class="btn" href="{% url 'recommend_movies' movie.id %}">
+            Recommend Similar Movies
+        </a>
     </div>
 {% empty %}
     <p>No movies found.</p>
