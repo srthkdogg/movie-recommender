@@ -2,22 +2,35 @@
 
 {% block content %}
 
-<h1>Movie List</h1>
-<p>These movies were imported from our CSV dataset.</p>
-
-{% for movie in movies %}
-    <div class="card">
-        <h2>{{ movie.title }}</h2>
-        <p><strong>Genre:</strong> {{ movie.genre }}</p>
-        <p><strong>Release Year:</strong> {{ movie.release_year }}</p>
-        <p>{{ movie.description }}</p>
-
-        <a class="btn" href="{% url 'recommend_movies' movie.id %}">
-            Recommend Similar Movies
-        </a>
+<div class="section-header">
+    <div>
+        <p class="eyebrow">Now showing</p>
+        <h1>Movie List</h1>
     </div>
-{% empty %}
-    <p>No movies found.</p>
-{% endfor %}
+    <p>Showing the first 100 movies. The recommender can still use the full database.</p>
+</div>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+        <article class="card">
+            <h2>{{ movie.title }}</h2>
+            <div class="meta-row">
+                <span class="pill">{{ movie.release_year }}</span>
+                {% if movie.average_rating %}
+                    <span class="pill rating">{{ movie.average_rating }} / 5</span>
+                    <span class="pill">{{ movie.rating_count }} ratings</span>
+                {% endif %}
+            </div>
+            <p><strong>Genre:</strong> {{ movie.genre }}</p>
+            <p>{{ movie.description }}</p>
+
+            <a class="btn" href="{% url 'recommend_movies' movie.id %}">
+                Recommend Similar Movies
+            </a>
+        </article>
+    {% empty %}
+        <p>No movies found.</p>
+    {% endfor %}
+</div>
 
 {% endblock %}

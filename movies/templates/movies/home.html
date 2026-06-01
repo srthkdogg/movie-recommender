@@ -2,20 +2,16 @@
 
 {% block content %}
 
-<div class="card">
-    <h1>Welcome to Movie Recommender</h1>
-
-    <p>
-        This project will help us learn Django, databases, data handling,
-        and machine learning by building a real movie recommendation system.
-    </p>
-
-    <p>
-        Right now, we are learning how Django connects pages, views,
-        templates, and database models together.
-    </p>
-
-    <a class="btn" href="/movies/">View Movies</a>
-</div>
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">MovieLens powered recommendations</p>
+        <h1>Find your next movie night pick.</h1>
+        <p>
+            Browse thousands of films, compare genres and ratings, and use the recommender
+            to discover similar titles from the MovieLens dataset.
+        </p>
+        <a class="btn" href="/movies/">View Movies</a>
+    </div>
+</section>
 
 {% endblock %}

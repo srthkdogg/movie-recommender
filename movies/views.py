@@ -8,7 +8,7 @@ def home(request):
 
 
 def movie_list(request):
-    movies = Movie.objects.all()
+    movies = Movie.objects.all().order_by("title")[:100]
 
     return render(request, "movies/movie_list.html", {
         "movies": movies

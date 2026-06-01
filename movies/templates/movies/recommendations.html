@@ -2,27 +2,46 @@
 
 {% block content %}
 
-<h1>Recommendations</h1>
-
-<div class="card">
-    <h2>You selected: {{ selected_movie.title }}</h2>
-    <p><strong>Genre:</strong> {{ selected_movie.genre }}</p>
+<div class="section-header">
+    <div>
+        <p class="eyebrow">Recommendation reel</p>
+        <h1>Recommendations</h1>
+    </div>
+    <a class="btn" href="/movies/">Back to Movies</a>
 </div>
+
+<section class="card spotlight">
+    <h2>You selected: {{ selected_movie.title }}</h2>
+    <div class="meta-row">
+        <span class="pill">{{ selected_movie.release_year }}</span>
+        {% if selected_movie.average_rating %}
+            <span class="pill rating">{{ selected_movie.average_rating }} / 5</span>
+            <span class="pill">{{ selected_movie.rating_count }} ratings</span>
+        {% endif %}
+    </div>
+    <p><strong>Genre:</strong> {{ selected_movie.genre }}</p>
+</section>
 
 <h2>Similar Movies</h2>
 
-{% for movie in recommended_movies %}
-    <div class="card">
-        <h3>{{ movie.title }}</h3>
-        <p><strong>Similarity:</strong> {{ movie.similarity_score }}%</p>
-        <p><strong>Genre:</strong> {{ movie.genre }}</p>
-        <p><strong>Release Year:</strong> {{ movie.release_year }}</p>
-        <p>{{ movie.description }}</p>
-    </div>
-{% empty %}
-    <p>No similar movies found yet. Add more movies to the dataset and try again.</p>
-{% endfor %}
-
-<a class="btn" href="/movies/">Back to Movies</a>
+<div class="movie-grid">
+    {% for movie in recommended_movies %}
+        <article class="card">
+            <h3>{{ movie.title }}</h3>
+            <div class="meta-row">
+                <span class="pill score">{{ movie.similarity_score }}% match</span>
+                <span class="pill">{{ movie.release_year }}</span>
+                {% if movie.average_rating %}
+                    <span class="pill rating">{{ movie.average_rating }} / 5</span>
+                    <span class="pill">{{ movie.rating_count }} ratings</span>
+                {% endif %}
+            </div>
+            <p><strong>Genre:</strong> {{ movie.genre }}</p>
+            <p>{{ movie.description }}</p>
+        </article>
+    {% empty %}
+        <p>No similar movies found yet. Add more movies to the dataset and try again.</p>
+    {% endfor %}
+</div>
 
 {% endblock %}
