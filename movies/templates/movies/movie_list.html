@@ -7,8 +7,29 @@
         <p class="eyebrow">Now showing</p>
         <h1>Movie List</h1>
     </div>
-    <p>Showing the first 100 movies. The recommender can still use the full database.</p>
+    {% if is_searching %}
+        <p>Showing movies from your database that match "{{ search_query }}".</p>
+    {% else %}
+        <p>Showing the first 100 movies. Use search to find any movie saved in your database.</p>
+    {% endif %}
 </div>
+
+<form class="search-form" method="get" action="{% url 'movie_list' %}">
+    <label for="movie-search">Search movies</label>
+    <div class="search-row">
+        <input
+            id="movie-search"
+            type="search"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Search by movie title"
+        >
+        <button class="btn" type="submit">Search</button>
+        {% if is_searching %}
+            <a class="btn secondary-btn" href="{% url 'movie_list' %}">Clear</a>
+        {% endif %}
+    </div>
+</form>
 
 <div class="movie-grid">
     {% for movie in movies %}
@@ -29,7 +50,7 @@
             </a>
         </article>
     {% empty %}
-        <p>No movies found.</p>
+        <p>No movies found in your database for "{{ search_query }}".</p>
     {% endfor %}
 </div>
 

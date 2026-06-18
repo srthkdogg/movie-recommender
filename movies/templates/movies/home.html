@@ -2,16 +2,51 @@
 
 {% block content %}
 
-<section class="hero">
+<section class="hero compact-hero">
     <div class="hero-content">
-        <p class="eyebrow">MovieLens powered recommendations</p>
-        <h1>Find your next movie night pick.</h1>
+        <p class="eyebrow">Alphabetical movie directory</p>
+        <h1>Choose a movie. Start the recommendation reel.</h1>
         <p>
-            Browse thousands of films, compare genres and ratings, and use the recommender
-            to discover similar titles from the MovieLens dataset.
+            Showing movies {{ page_start }}-{{ page_end }} of {{ movie_count }} in alphabetical order.
+            Every title opens recommendations for that movie.
         </p>
-        <a class="btn" href="/movies/">View Movies</a>
     </div>
 </section>
+
+<section class="alphabet-directory">
+    {% for letter, movies in movie_groups %}
+        <div class="letter-group">
+            <h2>{{ letter }}</h2>
+
+            <div class="title-list">
+                {% for movie in movies %}
+                    <a href="{% url 'recommend_movies' movie.id %}">
+                        {{ movie.title }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p>No movies found yet. Import movies first, then come back to this page.</p>
+        </div>
+    {% endfor %}
+</section>
+
+{% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Movie directory pages">
+        {% if page_obj.has_previous %}
+            <a class="btn secondary-btn" href="?page={{ page_obj.previous_page_number }}">Previous page</a>
+        {% endif %}
+
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a class="btn" href="?page={{ page_obj.next_page_number }}">Next page</a>
+        {% endif %}
+    </nav>
+{% endif %}
 
 {% endblock %}
